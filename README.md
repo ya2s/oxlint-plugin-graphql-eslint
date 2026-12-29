@@ -12,7 +12,7 @@ All 64 upstream rules are exposed, as `graphql/<same-name>` (e.g.
 rule this plugin adds itself, `graphql/parse-error` (see [Behavioural
 differences](#behavioural-differences-from-eslint) below) — 65 rules in total.
 
-**Verified against:** oxlint `1.93.0`, `@graphql-eslint/eslint-plugin` `4.4.1`, `graphql` `16.14.2`,
+**Verified against:** oxlint `1.100.0`, `@graphql-eslint/eslint-plugin` `4.4.1`, `graphql` `16.14.2`,
 Node `26.7.0` (this package's own `engines.node` requirement is `>=22.13.0`). Every command and
 config example in this README was run for real while writing it — see
 [Conformance](#conformance) for how the rule behaviour itself is checked against upstream.
@@ -379,6 +379,10 @@ This is exercised end to end in this package's own test suite
   of which plugin was involved. Fix it the same way you'd fix any config error: make the `schema`
   path in `graphql.config.*` point at a real file.
 
+  Use oxlint `1.100.0` or later if you run `--fix` with unused-directive reporting on. When a plugin
+  throws, earlier versions treat the file's `oxlint-disable` comments for plugin rules as unused, and
+  `--fix` deletes them ([oxc#32123](https://github.com/oxc-project/oxc/pull/32123)).
+
 ## Editor support
 
 Diagnostics, quick-fix suggestions, and fix-on-save all work through the [oxc VS Code
@@ -502,7 +506,7 @@ Run it yourself: `pnpm test:conformance` (builds the package first, then runs th
   Forced past that with `--legacy-peer-deps`, graphql-eslint's parser does still work against
   `graphql@17` in a basic probe — so the constraint is upstream's declaration, not a known
   incompatibility, and this peer range widens to `^16 || ^17` as soon as graphql-eslint supports it.
-- `oxlint` itself (not a declared peer — bring your own; verified against `1.93.0`)
+- `oxlint` itself (not a declared peer — bring your own; verified against `1.100.0`)
 
 `esquery` is a regular runtime dependency (not bundled into the published output) — graphql-eslint
 rules register their visitors using ESLint's own esquery selector syntax, and this plugin needs
