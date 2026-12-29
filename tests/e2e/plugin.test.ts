@@ -251,4 +251,16 @@ describe("oxlint-plugin-graphql-eslint end to end", () => {
       ].join("\n"),
     );
   });
+
+  it("keeps disable directives under --fix when the schema cannot be loaded", () => {
+    // oxlint < 1.100.0 treated them as unused once the plugin threw, and --fix deleted them.
+    const dir = copyFixture("missing-schema");
+    const before = readFileSync(join(dir, "app.ts"), "utf8");
+
+    const result = runOxlint({ cwd: dir, args: ["--report-unused-disable-directives", "--fix", "app.ts"] });
+
+    expect(result.diagnostics).toHaveLength(1);
+    expect(result.diagnostics[0]!.message).toContain("Error while loading schema");
+    expect(readFileSync(join(dir, "app.ts"), "utf8")).toBe(before);
+  });
 });
